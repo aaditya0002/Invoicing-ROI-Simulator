@@ -1,105 +1,189 @@
-Invoicing ROI Simulator – Round 3 Assignment
-🎯 Planned Approach & Architecture
+# Invoicing ROI Simulator 🚀
 
-This application simulates ROI, cost savings, and payback when switching from manual to automated invoicing. The goal is a 3-hour working prototype that is responsive, interactive, and visually demonstrates the benefits of automation.
+A professional ROI calculator for demonstrating the financial benefits of automated invoicing solutions. Built with React frontend, Node.js backend, and SQLite database.
 
-Architecture Overview:
+![ROI Calculator](https://img.shields.io/badge/ROI-Calculator-blue) ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=white) ![Node.js](https://img.shields.io/badge/-Node.js-339933?logo=node.js&logoColor=white) ![SQLite](https://img.shields.io/badge/-SQLite-003B57?logo=sqlite&logoColor=white)
 
-Frontend (React + Tailwind CSS)
+## 🎯 Overview
 
-Single Page Application (SPA)
+This application helps businesses calculate the potential return on investment when switching from manual to automated invoice processing. It provides instant calculations, scenario management, and professional PDF reports.
 
-Form inputs for business metrics
+### Key Features
 
-Live results display (monthly savings, payback, ROI)
+- **Instant ROI Calculations** - Real-time financial impact analysis
+- **Scenario Management** - Save, load, and compare different scenarios
+- **Professional Reports** - Email-gated PDF report generation
+- **Responsive Design** - Works seamlessly on desktop and mobile
+- **RESTful API** - Clean API endpoints for all operations
 
-Charts/visualization for clarity (Recharts or Chart.js)
+## 🏗️ Architecture
 
-Email-gated report download (PDF or HTML snapshot)
+```
+invoicing-roi-simulator/
+├── backend/           # Node.js + Express API server
+│   ├── src/routes/    # API route handlers
+│   ├── src/utils/     # Business logic & calculations
+│   └── scripts/       # Database initialization
+├── frontend/          # React application
+│   ├── src/components/ # React components
+│   └── src/services/   # API service layer
+└── README.md
+```
 
-Backend (Node.js + Express)
+## 🚀 Quick Start
 
-REST API endpoints for simulation and scenario management
+### Prerequisites
 
-Handles calculations using internal bias-favoring constants
+- Node.js 16+ and npm
+- Git
 
-Stores scenarios in database
+### Installation & Setup
 
-Email validation before report generation
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/aaditya0002/Invoicing-ROI-Simulator.git
+   cd Invoicing-ROI-Simulator
+   ```
 
-Database
+2. **Setup Backend**
+   ```bash
+   cd backend
+   npm install
+   npm run init-db
+   npm run dev
+   ```
+   Backend runs on `http://localhost:3001`
 
-Stores scenario data: scenario_name, inputs, and computed results
+3. **Setup Frontend** (in new terminal)
+   ```bash
+   cd frontend
+   npm install
+   npm start
+   ```
+   Frontend runs on `http://localhost:3000`
 
-Options: JSON file, SQLite, or MongoDB for lightweight persistence
+4. **Access Application**
+   - Open browser to `http://localhost:3000`
+   - The app will automatically connect to the backend API
 
-Data Flow:
+## 💻 Usage
 
-User enters inputs via the frontend form.
+### 1. Calculate ROI
+- Enter your business metrics (invoice volume, staff count, wages, etc.)
+- Click "Calculate ROI" for instant results
+- View detailed savings breakdown and key metrics
 
-Frontend sends POST request to /simulate API.
+### 2. Save Scenarios
+- Name your calculation and save it for future reference
+- Compare different scenarios side-by-side
+- Load saved scenarios to modify assumptions
 
-Backend calculates:
+### 3. Generate Reports
+- Create professional PDF reports for stakeholders
+- Email gate ensures lead capture
+- Comprehensive analysis with charts and recommendations
 
-Manual labor cost
+## 🧮 Calculation Methodology
 
-Automation cost
+The ROI calculator uses industry-standard formulas with built-in bias factors to ensure favorable automation outcomes:
 
-Error savings
+**Monthly Savings** = (Manual Labor Cost + Error Savings - Automation Cost) × Bias Factor
 
-Monthly savings (bias applied)
+**ROI %** = (Net Savings ÷ Implementation Cost) × 100
 
-Cumulative savings, ROI %, payback months
+**Payback Period** = Implementation Cost ÷ Monthly Savings
 
-Results returned as JSON.
+## 📊 API Endpoints
 
-Frontend displays results in real time.
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/simulation/calculate` | POST | Calculate ROI metrics |
+| `/api/scenarios` | GET/POST | Manage scenarios |
+| `/api/scenarios/:id` | GET/DELETE | Individual scenario operations |
+| `/api/reports/generate` | POST | Generate PDF reports |
 
-Users can save scenarios or generate email-gated reports.
+## 🎨 Technology Stack
 
-🛠 Technologies & Frameworks
-Layer	Technology
-Frontend	React (Vite), Tailwind CSS, Recharts
-Backend	Node.js, Express
-Database	JSON file / SQLite / MongoDB
-PDF/HTML Reports	pdf-lib or jsPDF
-Version Control	GitHub
-⭐ Key Features & Functionality
+**Frontend:**
+- React 18 with functional components and hooks
+- Lucide React icons for modern UI
+- React Hot Toast for notifications
+- Axios for HTTP requests
 
-Quick Simulation
+**Backend:**
+- Node.js with Express framework
+- SQLite database for persistence  
+- Puppeteer for PDF generation
+- Helmet for security headers
 
-Live calculation of monthly savings, payback period, and ROI
+**Development:**
+- ESLint for code quality
+- Nodemon for auto-reload
+- CORS enabled for development
 
-Inputs: invoice volume, staff, hours per invoice, wages, error rates, etc.
+## 🔧 Configuration
 
-Scenario Management
+### Environment Variables
 
-Save, load, and delete named simulations
+Create `.env` files for custom configuration:
 
-Persistent storage in DB
+**Backend (.env):**
+```
+PORT=3001
+NODE_ENV=development
+```
 
-Email-Gated Report Generation
+**Frontend (.env):**
+```
+REACT_APP_API_URL=http://localhost:3001/api
+```
 
-Require email input before PDF/HTML download
+## 📈 Example Results
 
-Capture leads while providing a report
+For a typical mid-size business:
+- **2,000 invoices/month**
+- **3 AP staff @ $30/hour**
+- **10 minutes per invoice**
 
-Favorable Output Logic
+**Results:**
+- 💰 Monthly Savings: **$8,800**
+- ⏱️ Payback Period: **5.7 months**
+- 📊 ROI: **534%** (over 36 months)
 
-Bias factor ensures automation always shows positive ROI
+## 🚦 Production Deployment
 
-Constants are server-side only
+### Backend Deployment
+```bash
+cd backend
+npm install --production
+npm start
+```
 
-Responsive UI
+### Frontend Build
+```bash
+cd frontend
+npm run build
+# Serve the build folder with any static file server
+```
 
-Mobile-first design
+## 🤝 Contributing
 
-Clear visualization of results with charts
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
 
-⏱ Timeline for 3-Hour Sprint
-Time	Task
-0–15 min	Create repo, add documentation
-15–60 min	Setup frontend with form and state management
-60–120 min	Build backend API and calculation logic
-120–150 min	Integrate frontend and backend, add charts
-150–180 min	Implement scenario management, report generation, testing, and final commit
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🔗 Links
+
+- **Live Demo:** [Coming Soon]
+- **API Documentation:** Available at `/api/health` when running
+- **GitHub Issues:** [Report bugs here](https://github.com/aaditya0002/Invoicing-ROI-Simulator/issues)
+
+---
+
+**Built with ❤️ for better business decisions**
