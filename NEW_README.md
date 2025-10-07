@@ -1,18 +1,18 @@
 # Invoicing ROI Simulator 🚀
 
-A professional ROI calculator for demonstrating the financial benefits of automated invoicing solutions. Built with React frontend, Node.js backend, and SQLite database.
+A professional ROI calculator for demonstrating the financial benefits of automated invoicing solutions. Built with React frontend, Node.js backend, and JSON file storage.
 
-![ROI Calculator](https://img.shields.io/badge/ROI-Calculator-blue) ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=white) ![Node.js](https://img.shields.io/badge/-Node.js-339933?logo=node.js&logoColor=white) ![SQLite](https://img.shields.io/badge/-SQLite-003B57?logo=sqlite&logoColor=white)
+![ROI Calculator](https://img.shields.io/badge/ROI-Calculator-blue) ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=white) ![Node.js](https://img.shields.io/badge/-Node.js-339933?logo=node.js&logoColor=white) ![JSON](https://img.shields.io/badge/-JSON-000000?logo=json&logoColor=white)
 
 ## 🎯 Overview
 
-This application helps businesses calculate the potential return on investment when switching from manual to automated invoice processing. It provides instant calculations, scenario management, and professional PDF reports.
+This application helps businesses calculate the potential return on investment when switching from manual to automated invoice processing. It provides instant calculations, scenario management, and professional HTML reports.
 
 ### Key Features
 
 - **Instant ROI Calculations** - Real-time financial impact analysis
 - **Scenario Management** - Save, load, and compare different scenarios
-- **Professional Reports** - Email-gated PDF report generation
+- **Professional Reports** - Email-gated HTML report generation
 - **Responsive Design** - Works seamlessly on desktop and mobile
 - **RESTful API** - Clean API endpoints for all operations
 
@@ -40,22 +40,21 @@ invoicing-roi-simulator/
 ### Installation & Setup
 
 1. **Clone the repository**
-   ```bash
+   ```
    git clone https://github.com/aaditya0002/Invoicing-ROI-Simulator.git
    cd Invoicing-ROI-Simulator
    ```
 
 2. **Setup Backend**
-   ```bash
+   ```
    cd backend
    npm install
-   npm run init-db
-   npm run dev
+   npm start
    ```
    Backend runs on `http://localhost:3001`
 
 3. **Setup Frontend** (in new terminal)
-   ```bash
+   ```
    cd frontend
    npm install
    npm start
@@ -79,9 +78,9 @@ invoicing-roi-simulator/
 - Load saved scenarios to modify assumptions
 
 ### 3. Generate Reports
-- Create professional PDF reports for stakeholders
+- Create professional HTML reports for stakeholders
 - Email gate ensures lead capture
-- Comprehensive analysis with charts and recommendations
+- Comprehensive analysis with detailed breakdowns
 
 ## 🧮 Calculation Methodology
 
@@ -100,7 +99,7 @@ The ROI calculator uses industry-standard formulas with built-in bias factors to
 | `/api/simulation/calculate` | POST | Calculate ROI metrics |
 | `/api/scenarios` | GET/POST | Manage scenarios |
 | `/api/scenarios/:id` | GET/DELETE | Individual scenario operations |
-| `/api/reports/generate` | POST | Generate PDF reports |
+| `/api/reports/generate` | POST | Generate HTML reports |
 
 ## 🎨 Technology Stack
 
@@ -112,8 +111,8 @@ The ROI calculator uses industry-standard formulas with built-in bias factors to
 
 **Backend:**
 - Node.js with Express framework
-- SQLite database for persistence  
-- Puppeteer for PDF generation
+- JSON file storage for persistence  
+- HTML report generation
 - Helmet for security headers
 
 **Development:**
@@ -121,11 +120,32 @@ The ROI calculator uses industry-standard formulas with built-in bias factors to
 - Nodemon for auto-reload
 - CORS enabled for development
 
+## ✅ Current Implementation Status
+
+### ✨ **Completed Features:**
+- ✅ Modern animated UI with glassmorphism effects
+- ✅ Real-time ROI calculations with bias factors
+- ✅ Scenario saving and loading (JSON storage)
+- ✅ Email-gated HTML report generation
+- ✅ Responsive design with smooth animations
+- ✅ Complete REST API endpoints
+- ✅ Form validation and error handling
+
+### 🚧 **Potential Future Enhancements:**
+- 📊 Interactive charts and graphs
+- 🗄️ Database upgrade (SQLite/PostgreSQL)
+- 📄 PDF report generation (requires Puppeteer)
+- 👥 Multi-user support with authentication
+- 📧 Email integration for report delivery
+- 📱 Progressive Web App (PWA) features
+- 🔄 Data import/export functionality
+- 📈 Advanced analytics dashboard
+
 ## 🔧 Configuration
 
 ### Environment Variables
 
-Create `.env` files for custom configuration:
+Create .env files for custom configuration:
 
 **Backend (.env):**
 ```
@@ -153,14 +173,14 @@ For a typical mid-size business:
 ## 🚦 Production Deployment
 
 ### Backend Deployment
-```bash
+```
 cd backend
 npm install --production
 npm start
 ```
 
 ### Frontend Build
-```bash
+```
 cd frontend
 npm run build
 # Serve the build folder with any static file server
@@ -169,9 +189,9 @@ npm run build
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
+2. Create feature branch (git checkout -b feature/amazing-feature)
+3. Commit changes (git commit -m 'Add amazing feature')
+4. Push to branch (git push origin feature/amazing-feature)
 5. Open Pull Request
 
 ## 📝 License
